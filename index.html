@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Praveen Saini | Data Analyst &amp; Web Developer, Jaipur</title>
+    <meta name="description" content="Dashboards (Excel, Power BI, SQL, Python), websites and QA for businesses. Available for freelance work." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Praveen Saini | Data Analyst &amp; Web Developer, Jaipur" />
+    <meta property="og:description" content="Dashboards (Excel, Power BI, SQL, Python), websites and QA for businesses. Available for freelance work." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap"
+    />
+    <link rel="stylesheet" href="hark.css" />
+    <link rel="stylesheet" href="hark-hero.css" />
+    <style>
+      :root {
+        --x-navy: #0f172a;
+        --x-navy-2: #16213a;
+        --x-card: #1e293b;
+        --x-line: rgb(148 163 184 / 0.18);
+        --x-line-strong: rgb(148 163 184 / 0.32);
+        --x-white: #f8fafc;
+        --x-muted: #a3b1c6;
+        --x-accent: #6366f1;
+        --x-accent-dark: #4f46e5;
+        --x-accent-text: #a5b4fc;
+        --x-accent-wash: #1e2450;
+        --x-tag: #2a3549;
+        --x-font: "Inter", "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+        color-scheme: dark;
+      }
+      html { scroll-padding-top: 84px; }
+      body { background: var(--x-navy); color: var(--x-white); font-family: var(--x-font); }
+      .page { padding-top: 0; }
+      .x-svg-sprite { display: none; }
+      .x-ico { width: 20px; height: 20px; flex: none; }
+
+      /* Navbar */
+      .x-nav { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
+      .x-nav::before { content: ""; position: absolute; inset: 0 calc(50% - 50vw); background: rgb(15 23 42 / 0.82); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); border-bottom: 1px solid var(--x-line); z-index: -1; }
+      .x-logo { font: var(--weight-bold) 20px/1 var(--x-font); color: var(--x-white); text-decoration: none; letter-spacing: -0.01em; display: inline-flex; align-items: center; gap: 8px; min-height: var(--tap); }
+      .x-logo::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--x-accent); box-shadow: 0 0 12px var(--x-accent); }
+      .x-menu { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+      .x-menu a { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 12px; border-radius: var(--r-pill); color: var(--x-muted); text-decoration: none; font: var(--weight-medium) var(--size-small)/1 var(--x-font); transition: color var(--dur-quick) var(--ease-out), background var(--dur-quick) var(--ease-out); }
+      .x-menu a:hover, .x-menu a.is-active { color: var(--x-white); background: var(--x-accent-wash); }
+      .x-burger { display: none; width: var(--tap); height: var(--tap); border: 1px solid var(--x-line-strong); border-radius: var(--r-s); background: transparent; color: var(--x-white); cursor: pointer; align-items: center; justify-content: center; }
+      .x-burger span, .x-burger span::before, .x-burger span::after { display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px; position: relative; transition: transform var(--dur-quick) var(--ease-out), background var(--dur-quick); }
+      .x-burger span::before, .x-burger span::after { content: ""; position: absolute; left: 0; }
+      .x-burger span::before { top: -6px; }
+      .x-burger span::after { top: 6px; }
+      .x-nav.is-open .x-burger span { background: transparent; }
+      .x-nav.is-open .x-burger span::before { transform: translateY(6px) rotate(45deg); }
+      .x-nav.is-open .x-burger span::after { transform: translateY(-6px) rotate(-45deg); }
+      @media (max-width: 860px) {
+        .x-burger { display: inline-flex; }
+        .x-menu { display: none; position: absolute; top: 68px; left: calc(-1 * var(--gutter)); right: calc(-1 * var(--gutter)); flex-direction: column; padding: 8px var(--gutter) 16px; background: var(--x-navy); border-bottom: 1px solid var(--x-line); box-shadow: 0 20px 40px rgb(0 0 0 / 0.4); }
+        .x-nav.is-open .x-menu { display: flex; }
+        .x-menu a { width: 100%; font-size: var(--size-body); border-radius: var(--r-s); }
+      }
+
+      /* Buttons */
+      .x-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: var(--tap); padding: 0 22px; border-radius: var(--r-pill); font: var(--weight-bold) var(--size-body)/1 var(--x-font); text-decoration: none; border: 1px solid transparent; transition: transform var(--dur-quick) var(--ease-out), background var(--dur-quick) var(--ease-out), border-color var(--dur-quick), box-shadow var(--dur-quick); }
+      .x-btn--primary { background: var(--x-accent-dark); color: #fff; box-shadow: 0 8px 24px rgb(99 102 241 / 0.35); }
+      .x-btn--primary:hover { background: var(--x-accent); transform: translateY(-2px); }
+      .x-btn--ghost { color: var(--x-white); border-color: var(--x-line-strong); }
+      .x-btn--ghost:hover { border-color: var(--x-accent); background: var(--x-accent-wash); transform: translateY(-2px); }
+      .x-btn--sm { min-height: var(--tap); padding: 0 16px; font-size: var(--size-small); }
+
+      /* Hero */
+      .x-hero { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 72px 0 56px; }
+      .x-hero-text { display: flex; flex-direction: column; align-items: center; width: 100%; }
+      .x-namerow { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px 28px; }
+      .x-hero h1 { margin: 0; font: var(--weight-bold) clamp(44px, 7vw, 76px)/1.02 var(--x-font); letter-spacing: -0.03em; }
+      .x-role { margin: 16px 0 0; font: var(--weight-medium) clamp(16px, 1.9vw, 20px)/1.4 var(--x-font); color: var(--x-white); }
+      .x-tagline { margin: 14px auto 0; max-width: 26em; color: var(--x-muted); font: var(--weight-regular) var(--size-prose)/1.6 var(--x-font); }
+      .x-loc { margin: 18px 0 0; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: var(--r-pill); background: var(--x-accent-wash); color: var(--x-accent-text); font: var(--weight-medium) var(--size-small)/1.3 var(--x-font); }
+      .x-loc::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 4px rgb(34 197 94 / 0.2); flex: none; }
+      .x-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
+      .x-social { display: flex; justify-content: center; gap: 10px; margin-top: 24px; padding: 0; list-style: none; }
+      .x-social a { display: inline-flex; align-items: center; justify-content: center; width: var(--tap); height: var(--tap); border-radius: 50%; border: 1px solid var(--x-line-strong); color: var(--x-muted); transition: color var(--dur-quick), border-color var(--dur-quick), background var(--dur-quick), transform var(--dur-quick) var(--ease-out); }
+      .x-social a:hover { color: #fff; border-color: var(--x-accent); background: var(--x-accent); transform: translateY(-2px); }
+      .x-photo { position: relative; flex: none; }
+      .x-photo::before { content: ""; position: absolute; inset: 8% -6% -4% -6%; background: radial-gradient(closest-side, rgb(99 102 241 / 0.55), transparent); filter: blur(30px); z-index: 0; }
+      .x-photo img { position: relative; z-index: 1; display: block; width: 150px; height: 150px; aspect-ratio: 1; object-fit: cover; object-position: 50% 15%; border-radius: 50%; border: 1px solid var(--x-line-strong); box-shadow: 0 30px 60px rgb(0 0 0 / 0.45), 0 0 0 6px rgb(99 102 241 / 0.12); }
+      @media (max-width: 860px) {
+        .x-hero { padding: 32px 0 40px; }
+        .x-namerow { gap: 16px 20px; }
+        .x-photo::before { inset: -10%; filter: blur(20px); }
+        .x-photo img { width: 100px; height: 100px; aspect-ratio: 1; object-fit: cover; object-position: 50% 15%; border-radius: 50%; box-shadow: 0 16px 32px rgb(0 0 0 / 0.4), 0 0 0 4px rgb(99 102 241 / 0.18); }
+        .x-tagline { margin-inline: auto; }
+        .x-cta, .x-social { justify-content: center; }
+      }
+
+      /* Stats */
+      .x-stats { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--x-line); border-radius: var(--r-l); background: var(--x-navy-2); overflow: hidden; }
+      .x-stat { padding: 24px; border-left: 1px solid var(--x-line); }
+      .x-stat:first-child { border-left: 0; }
+      .x-stat b { display: block; font: var(--weight-bold) clamp(26px, 3vw, 34px)/1.1 var(--x-font); color: var(--x-white); letter-spacing: -0.02em; }
+      .x-stat span { display: block; margin-top: 6px; color: var(--x-muted); font: var(--type-small); font-family: var(--x-font); }
+      @media (max-width: 860px) { .x-stats { grid-template-columns: 1fr 1fr; } .x-stat:nth-child(3) { border-left: 0; } .x-stat:nth-child(n+3) { border-top: 1px solid var(--x-line); } }
+
+      /* Sections */
+      .x-sec { padding: 88px 0 0; }
+      .x-sec-head { margin-bottom: 36px; max-width: 640px; }
+      .x-kicker { margin: 0 0 10px; color: var(--x-accent-text); font: var(--weight-bold) var(--size-caption)/1 var(--x-font); text-transform: uppercase; letter-spacing: 0.14em; display: flex; align-items: center; gap: 10px; }
+      .x-kicker::before { content: ""; width: 24px; height: 2px; background: var(--x-accent); border-radius: 2px; }
+      .x-sec h2 { margin: 0; font: var(--weight-bold) clamp(28px, 4vw, 40px)/1.15 var(--x-font); letter-spacing: -0.02em; }
+      .x-sub { margin: 12px 0 0; color: var(--x-muted); font: var(--weight-regular) var(--size-prose)/1.6 var(--x-font); }
+
+      /* About */
+      .x-about { display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px; align-items: start; }
+      .x-about p { margin: 0 0 16px; color: var(--x-muted); font: var(--weight-regular) var(--size-prose)/1.7 var(--x-font); }
+      .x-about p strong { color: var(--x-white); font-weight: var(--weight-bold); }
+      .x-facts { margin: 0; padding: 8px 24px; border: 1px solid var(--x-line); border-radius: var(--r-l); background: var(--x-navy-2); }
+      .x-facts div { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--x-line); }
+      .x-facts div:last-child { border-bottom: 0; }
+      .x-facts dt { color: var(--x-muted); font: var(--type-small); font-family: var(--x-font); }
+      .x-facts dd { margin: 0; text-align: right; font: var(--weight-medium) var(--size-small)/1.4 var(--x-font); }
+      @media (max-width: 860px) { .x-about { grid-template-columns: 1fr; } }
+
+      /* Cards */
+      .x-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+      .x-card { position: relative; display: flex; flex-direction: column; padding: 28px; border: 1px solid var(--x-line); border-radius: var(--r-l); background: var(--x-card); transition: transform 240ms var(--ease-out), border-color 240ms var(--ease-out), box-shadow 240ms var(--ease-out); }
+      .x-card:hover { transform: translateY(-6px); border-color: rgb(99 102 241 / 0.6); box-shadow: 0 20px 40px rgb(0 0 0 / 0.35), 0 0 0 1px rgb(99 102 241 / 0.25); }
+      .x-card h3 { margin: 0 0 10px; font: var(--weight-bold) 19px/1.3 var(--x-font); }
+      .x-card p { margin: 0; color: var(--x-muted); font: var(--weight-regular) var(--size-body)/1.6 var(--x-font); }
+      .x-icon { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; margin-bottom: 20px; border-radius: var(--r-s); background: var(--x-accent-wash); color: var(--x-accent-text); transition: background 240ms, color 240ms; }
+      .x-card:hover .x-icon { background: var(--x-accent); color: #fff; }
+      .x-icon svg { width: 24px; height: 24px; }
+      .x-num { position: absolute; top: 24px; right: 28px; color: rgb(148 163 184 / 0.4); font: var(--weight-bold) 14px/1 var(--x-font); }
+
+      /* Projects */
+      .x-projects { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+      .x-project .x-label { margin: 0 0 12px; color: var(--x-accent-text); font: var(--weight-bold) var(--size-caption)/1 var(--x-font); text-transform: uppercase; letter-spacing: 0.1em; }
+      .x-project ul.x-list { margin: 12px 0 0; padding-left: 18px; color: var(--x-muted); font: var(--weight-regular) var(--size-small)/1.6 var(--x-font); }
+      .x-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+      .x-tags li { padding: 6px 12px; border-radius: var(--r-pill); background: var(--x-tag); color: var(--x-white); font: var(--weight-medium) var(--size-caption)/1.2 var(--x-font); }
+      .x-project .x-foot { margin-top: auto; padding-top: 24px; }
+      .x-project .x-foot .x-note { color: var(--x-muted); font: var(--type-small); font-family: var(--x-font); }
+      .x-project--wide { grid-column: 1 / -1; }
+      .x-center { display: flex; justify-content: center; margin-top: 32px; }
+      @media (max-width: 420px) { .x-projects, .x-grid { grid-template-columns: 1fr; } }
+
+      /* Timeline */
+      .x-tl { list-style: none; margin: 0; padding: 0; position: relative; }
+      .x-tl::before { content: ""; position: absolute; left: 9px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--x-accent), var(--x-line)); }
+      .x-tl > li { position: relative; padding: 0 0 28px 44px; }
+      .x-tl > li::before { content: ""; position: absolute; left: 2px; top: 26px; width: 16px; height: 16px; border-radius: 50%; background: var(--x-navy); border: 2px solid var(--x-accent); }
+      .x-tl > li.is-current::before { background: var(--x-accent); box-shadow: 0 0 0 6px rgb(99 102 241 / 0.25); }
+      .x-tl .x-card { padding: 22px 26px; }
+      .x-tl-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; align-items: baseline; }
+      .x-when { color: var(--x-accent-text); font: var(--weight-medium) var(--size-small)/1.3 var(--x-font); }
+      .x-org { margin: 4px 0 0; color: var(--x-white); font: var(--weight-medium) var(--size-body)/1.4 var(--x-font); opacity: 0.85; }
+      .x-tl .x-card h3 { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+      .x-badge { padding: 4px 10px; border-radius: var(--r-pill); background: var(--x-accent-dark); color: #fff; font: var(--weight-bold) var(--size-caption)/1.2 var(--x-font); }
+      .x-tl .x-card p.x-desc { margin-top: 10px; }
+
+      /* Skills */
+      .x-skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+      .x-skills .x-card h3 { display: flex; align-items: center; gap: 10px; }
+      .x-skills .x-card h3::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--x-accent); }
+      .x-skills .x-tags { margin-top: 8px; }
+      .x-skills .x-tags li { transition: background var(--dur-quick), color var(--dur-quick); }
+      .x-skills .x-tags li:hover { background: var(--x-accent-dark); color: #fff; }
+      .x-card:hover .x-icon, .x-ccard:hover .x-icon, .x-social a:hover { background: var(--x-accent-dark); }
+
+      /* Process */
+      .x-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: s; list-style: none; margin: 0; padding: 0; }
+      .x-steps .x-card { padding: 24px; }
+      .x-steps .x-step-n { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; margin-bottom: 18px; border-radius: 50%; background: var(--x-accent-dark); color: #fff; font: var(--weight-bold) 16px/1 var(--x-font); }
+      .x-steps p { color: var(--x-white); font-weight: var(--weight-medium); }
+      @media (max-width: 960px) { .x-steps { grid-template-columns: 1fr 1fr; } }
+      @media (max-width: 520px) { .x-steps { grid-template-columns: 1fr; } }
+
+      /* Education */
+      .x-edu { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+      .x-edu .x-big { margin: 0 0 4px; font: var(--weight-bold) 22px/1.3 var(--x-font); }
+      .x-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; padding: 0; list-style: none; }
+      .x-meta li { padding: 6px 12px; border-radius: var(--r-pill); background: var(--x-accent-wash); color: var(--x-accent-text); font: var(--weight-medium) var(--size-caption)/1.2 var(--x-font); }
+      .x-certs { margin: 0; padding: 0; list-style: none; }
+      .x-certs li { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--x-line); color: var(--x-white); font: var(--weight-regular) var(--size-body)/1.5 var(--x-font); }
+      .x-certs li:last-child { border-bottom: 0; }
+      .x-certs svg { width: 18px; height: 18px; margin-top: 2px; color: var(--x-accent-text); flex: none; }
+      .x-langs { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--x-line); }
+      .x-langs h3 { font-size: 16px; }
+      @media (max-width: 860px) { .x-edu { grid-template-columns: 1fr; } }
+
+      /* Contact */
+      .x-contact { padding: clamp(32px, 6vw, 64px); border-radius: var(--r-xl); background: radial-gradient(120% 140% at 0% 0%, rgb(99 102 241 / 0.28), transparent 55%), var(--x-navy-2); border: 1px solid var(--x-line); }
+      .x-contact .x-sec-head { margin-bottom: 32px; }
+      .x-contacts { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+      .x-ccard { display: flex; align-items: center; gap: 14px; padding: 18px; border: 1px solid var(--x-line); border-radius: var(--r-m); background: var(--x-card); color: var(--x-white); text-decoration: none; min-height: var(--tap); transition: transform 240ms var(--ease-out), border-color 240ms, box-shadow 240ms; }
+      .x-ccard:hover { transform: translateY(-4px); border-color: var(--x-accent); box-shadow: 0 16px 32px rgb(0 0 0 / 0.35); }
+      .x-ccard .x-icon { margin: 0; width: 44px; height: 44px; flex: none; }
+      .x-ccard:hover .x-icon { background: var(--x-accent); color: #fff; }
+      .x-ccard .x-icon svg { width: 20px; height: 20px; }
+      .x-ccard small { display: block; color: var(--x-muted); font: var(--type-caption); font-family: var(--x-font); margin-bottom: 2px; }
+      .x-ccard span { display: block; font: var(--weight-medium) var(--size-small)/1.35 var(--x-font); overflow-wrap: anywhere; }
+      .x-where { margin: 28px 0 0; color: var(--x-muted); font: var(--type-body); font-family: var(--x-font); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+      .x-where strong { color: var(--x-white); }
+
+      /* Footer */
+      .x-footer { margin-top: 88px; padding: 28px 0 8px; border-top: 1px solid var(--x-line); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+      .x-footer p { margin: 0; color: var(--x-muted); font: var(--type-small); font-family: var(--x-font); }
+      .x-footer .x-social { margin: 0; }
+      @media (max-width: 600px) { .x-footer { flex-direction: column; text-align: center; } }
+
+      a:focus-visible, button:focus-visible { outline: 2px solid var(--x-accent-text); outline-offset: 3px; }
+      @media (prefers-reduced-motion: reduce) { .x-card, .x-btn, .x-ccard, .x-social a { transition: none; } .x-card:hover, .x-ccard:hover, .x-btn:hover, .x-social a:hover { transform: none; } }
+    </style>
+  </head>
+  <body>
+    <svg class="x-svg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></symbol>
+      <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6.5 9 6.5 9-6.5"/></g></symbol>
+      <symbol id="i-whatsapp" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.65-4.95A8.5 8.5 0 1 1 8 19.4L3 21Z"/><path d="M9 9.2c.2 2.6 2.2 4.6 4.8 4.8l1-1.2 1.7.8-.4 1.6c-3.9.3-7.5-3.3-7.2-7.2l1.6-.4.8 1.7-1.3.9Z"/></g></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/></g></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
+    </svg>
+
+    <div class="page" id="top">
+      <header class="x-nav" id="x-nav">
+        <a class="x-logo" href="#home">Praveen Saini</a>
+        <button class="x-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="x-menu"><span></span></button>
+        <ul class="x-menu" id="x-menu">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </header>
+
+      <main>
+        <!-- HERO -->
+        <section class="x-hero" id="home">
+          <div class="x-hero-text">
+            <div class="x-namerow">
+              <div class="x-photo">
+                <img src="praveen_portrait.webp" alt="Praveen Saini" />
+              </div>
+              <h1>Praveen Saini</h1>
+            </div>
+            <p class="x-role">Data Analyst | QA &amp; Project Coordinator | AI Product Builder</p>
+            <p class="x-tagline">I turn messy data into clear dashboards —<br /> and ideas into working apps.</p>
+            <p class="x-loc">Jaipur, Rajasthan · Available for remote freelance work</p>
+            <div class="x-cta">
+              <a class="x-btn x-btn--primary" href="#contact">Hire Me</a>
+              <a class="x-btn x-btn--ghost" href="#projects">View Projects</a>
+            </div>
+            <ul class="x-social" aria-label="Social links">
+              <li><a href="https://github.com/Praveen-Saini-alt" target="_blank" rel="noopener" aria-label="GitHub"><svg class="x-ico"><use href="#i-github"/></svg></a></li>
+              <li><a href="https://www.linkedin.com/in/praveen-saini-542918327" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="x-ico"><use href="#i-linkedin"/></svg></a></li>
+              <li><a href="mailto:praveens3233@gmail.com" aria-label="Email"><svg class="x-ico"><use href="#i-mail"/></svg></a></li>
+              <li><a href="https://wa.me/919828018394" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="x-ico"><use href="#i-whatsapp"/></svg></a></li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="x-stats" aria-label="Highlights">
+          <div class="x-stat"><b>2026</b><span>B.Tech CSE</span></div>
+          <div class="x-stat"><b>4+</b><span>Dashboards &amp; Apps Built</span></div>
+          <div class="x-stat"><b>~6 Months</b><span>Freelancing with AI Tools</span></div>
+          <div class="x-stat"><b>Live</b><span>FADA ID Pilot Project</span></div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="x-sec" id="about">
+          <div class="x-sec-head">
+            <p class="x-kicker">About</p>
+            <h2>Analytical, quality-focused and quick to deliver.</h2>
+          </div>
+          <div class="x-about">
+            <div>
+              <p>I'm a <strong>B.Tech (CSE) graduate and Data Analyst</strong> with hands-on skills in Advanced Excel, Power BI, SQL and Python.</p>
+              <p>I'm currently <strong>Project Coordinator &amp; QA at ClickMyCar</strong> on FADA ID, a large pilot project for the automobile industry (a verified employee-ID platform), where I lead team coordination, functional testing, bug analysis and project reporting.</p>
+              <p>On the side I freelance as an <strong>AI Tools &amp; Product Builder</strong>, using Lovable, Google Antigravity and Hark.</p>
+            </div>
+            <dl class="x-facts">
+              <div><dt>Based in</dt><dd>Jaipur, Rajasthan</dd></div>
+              <div><dt>Current role</dt><dd>Project Coordinator &amp; QA, ClickMyCar</dd></div>
+              <div><dt>Education</dt><dd>B.Tech CSE, 2026</dd></div>
+              <div><dt>Core stack</dt><dd>Excel · Power BI · SQL · Python</dd></div>
+              <div><dt>Languages</dt><dd>English, Hindi</dd></div>
+              <div><dt>Availability</dt><dd>Remote freelance work</dd></div>
+            </dl>
+          </div>
+        </section>
+
+        <!-- SERVICES -->
+        <section class="x-sec" id="services">
+          <div class="x-sec-head">
+            <p class="x-kicker">Services</p>
+            <h2>What I can do for you.</h2>
+            <p class="x-sub">From raw spreadsheets to tested, working products.</p>
+          </div>
+          <div class="x-grid">
+            <article class="x-card">
+              <span class="x-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15v3M12 10v8M17 6v12"/></svg></span>
+              <h3>Power BI &amp; Excel Dashboards</h3>
+              <p>Interactive KPI dashboards with slicers and filters, plus automated reports with Power Query.</p>
+            </article>
+            <article class="x-card">
+              <span class="x-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span>
+              <h3>Data Cleaning &amp; Analysis</h3>
+              <p>Clean, organise and analyse data with Python, SQL and Excel: missing values, outliers and an insights summary.</p>
+            </article>
+            <article class="x-card">
+              <span class="x-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span>
+              <h3>QA &amp; Functional Testing</h3>
+              <p>Functional and UAT testing of web apps, sign-in and KYC flows, with clear bug reports and documentation.</p>
+            </article>
+            <article class="x-card">
+              <span class="x-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="m9 9-2 2 2 2M15 9l2 2-2 2"/><path d="M8 21h8"/></svg></span>
+              <h3>AI-Built Web Apps &amp; Prototypes</h3>
+              <p>Landing pages, MVPs and internal tools built fast with Lovable, Google Antigravity and AI agents.</p>
+            </article>
+            <article class="x-card">
+              <span class="x-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a5 5 0 0 1-.6-9.96A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9H7Z"/></svg></span>
+              <h3>Salesforce Basics</h3>
+              <p>Reports and dashboards, admin basics and Flow fundamentals.</p>
+            </article>
+            <article class="x-card">
+              <span class="x-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="m9 11 1.5 1.5L13 10M9 16h6"/></svg></span>
+              <h3>Project Coordination &amp; Reporting</h3>
+              <p>Task tracking sheets, team coordination and progress reports for management.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section class="x-sec" id="projects">
+          <div class="x-sec-head">
+            <p class="x-kicker">Projects</p>
+            <h2>Selected work.</h2>
+            <p class="x-sub">Analytics, front-end, QA and AI-built products.</p>
+          </div>
+          <div class="x-grid x-projects">
+            <article class="x-card x-project x-project--wide">
+              <p class="x-label">Data Analytics · BI</p>
+              <h3>Blinkit Grocery Sales &amp; Outlet Performance Analysis</h3>
+              <p>End-to-end analytics project on an 8,523-row, 12-column Blinkit grocery outlet dataset.</p>
+              <ul class="x-list">
+                <li><strong>Python:</strong> cleaned fat-content labels, missing values and duplicates; built KPI tables and charts.</li>
+                <li><strong>SQL:</strong> queries answering business questions.</li>
+                <li><strong>Excel:</strong> KPIs and PivotTables.</li>
+                <li><strong>Power BI:</strong> dashboard with DAX measures (Total Sales, Average Sales, Item Records, Average Rating); sales by item type, fat content, outlet type, location, size and establishment year; slicers.</li>
+              </ul>
+              <ul class="x-tags"><li>Python</li><li>Pandas</li><li>SQL</li><li>Excel</li><li>Power BI</li><li>DAX</li></ul>
+              <div class="x-foot"><a class="x-btn x-btn--primary x-btn--sm" href="https://github.com/Praveen-Saini-alt/Blinkit-Business-Performance-KPI-Analysis" target="_blank" rel="noopener"><svg class="x-ico" aria-hidden="true"><use href="#i-github"/></svg>View on GitHub</a></div>
+            </article>
+            <article class="x-card x-project">
+              <p class="x-label">Front-end</p>
+              <h3>Frontend Mini Projects Collection</h3>
+              <p>11 interactive mini web apps in HTML, CSS and JavaScript: Speed Typing Test, Library Management, Bookmark Maker, Color Picker, Time Converter, Guessing Game, Seasons Switcher, Traffic Light, Counter, Like/Unlike Toggle and a Cat &amp; Light DOM demo.</p>
+              <ul class="x-tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>DOM</li></ul>
+              <div class="x-foot"><a class="x-btn x-btn--primary x-btn--sm" href="https://github.com/Praveen-Saini-alt/frontend-" target="_blank" rel="noopener"><svg class="x-ico" aria-hidden="true"><use href="#i-github"/></svg>View on GitHub</a></div>
+            </article>
+            <article class="x-card x-project">
+              <p class="x-label">Dashboard</p>
+              <h3>CRM Dashboard (Power BI)</h3>
+              <p>Built with Power Query to track customer growth, revenue and sales KPIs for management.</p>
+              <ul class="x-tags"><li>Power BI</li><li>Power Query</li></ul>
+            </article>
+            <article class="x-card x-project">
+              <p class="x-label">QA · Coordination</p>
+              <h3>FADA ID Pilot — QA &amp; Coordination (ClickMyCar)</h3>
+              <p>Functional testing of onboarding, PAN/KYC verification and sign-in flows; bug documentation; Excel tracking workbooks; user orientations at multiple locations.</p>
+              <ul class="x-tags"><li>QA</li><li>UAT</li><li>Excel</li><li>Team Coordination</li></ul>
+            </article>
+            <article class="x-card x-project">
+              <p class="x-label">Freelance · AI</p>
+              <h3>AI Web App Prototypes (Freelance)</h3>
+              <p>Built and tested web apps and prototypes with Lovable, Google Antigravity and Hark, plus AI agents for research, documentation and workflow automation.</p>
+              <ul class="x-tags"><li>No-code</li><li>AI Agents</li><li>Automation</li></ul>
+            </article>
+          </div>
+          <div class="x-center">
+            <a class="x-btn x-btn--ghost" href="https://github.com/Praveen-Saini-alt" target="_blank" rel="noopener"><svg class="x-ico" aria-hidden="true"><use href="#i-github"/></svg>See all on GitHub</a>
+          </div>
+        </section>
+
+        <!-- EXPERIENCE -->
+        <section class="x-sec" id="experience">
+          <div class="x-sec-head">
+            <p class="x-kicker">Experience</p>
+            <h2>Where I've worked.</h2>
+          </div>
+          <ol class="x-tl">
+            <li class="is-current">
+              <div class="x-card">
+                <div class="x-tl-top"><h3>Project Coordinator &amp; QA <span class="x-badge">Current</span></h3><span class="x-when">2026 – Present</span></div>
+                <p class="x-org">FADA ID Pilot, ClickMyCar · Jaipur</p>
+              </div>
+            </li>
+            <li>
+              <div class="x-card">
+                <div class="x-tl-top"><h3>AI Tools &amp; Product Builder (Freelancing)</h3><span class="x-when">~6 months</span></div>
+                <p class="x-org">Lovable · Google Antigravity · Hark</p>
+              </div>
+            </li>
+            <li>
+              <div class="x-card">
+                <div class="x-tl-top"><h3>Customer Support Executive (Chat Process)</h3><span class="x-when">Jan 2026 – Jun 2026</span></div>
+                <p class="x-org">Teleperformance · Jaipur</p>
+                <p class="x-desc">Resolved live-chat queries meeting SLA and quality targets; CRM documentation.</p>
+              </div>
+            </li>
+            <li>
+              <div class="x-card">
+                <div class="x-tl-top"><h3>Data Science Intern</h3><span class="x-when">Aug 2025 – Nov 2025</span></div>
+                <p class="x-org">AU Ignite Foundation (AU Small Finance Bank)</p>
+                <p class="x-desc">Cleaned and analysed large datasets with Python, Excel and Power BI; built interactive dashboards.</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <!-- SKILLS -->
+        <section class="x-sec" id="skills">
+          <div class="x-sec-head">
+            <p class="x-kicker">Skills</p>
+            <h2>Tools and strengths.</h2>
+          </div>
+          <div class="x-skills">
+            <div class="x-card"><h3>Data &amp; Analytics</h3><ul class="x-tags"><li>Python</li><li>SQL</li><li>Power BI</li><li>Advanced Excel</li><li>Power Query</li></ul></div>
+            <div class="x-card"><h3>Testing &amp; QA</h3><ul class="x-tags"><li>Functional/UAT testing</li><li>Bug reporting</li><li>Documentation</li></ul></div>
+            <div class="x-card"><h3>Salesforce</h3><ul class="x-tags"><li>Admin basics</li><li>Reports &amp; Dashboards</li><li>Apex &amp; Flow fundamentals</li></ul></div>
+            <div class="x-card"><h3>Tools</h3><ul class="x-tags"><li>GitHub</li><li>CRM tools</li><li>Lovable</li><li>Google Antigravity</li><li>Hark</li><li>Google Workspace</li></ul></div>
+            <div class="x-card"><h3>Soft skills</h3><ul class="x-tags"><li>Team coordination</li><li>Communication</li><li>Problem solving</li><li>Analytical thinking</li><li>User training &amp; onboarding</li></ul></div>
+          </div>
+        </section>
+
+        <!-- HOW I WORK -->
+        <section class="x-sec" id="process">
+          <div class="x-sec-head">
+            <p class="x-kicker">How I work</p>
+            <h2>Four simple steps.</h2>
+          </div>
+          <ol class="x-steps">
+            <li class="x-card"><span class="x-step-n">1</span><p>Share your requirement and data.</p></li>
+            <li class="x-card"><span class="x-step-n">2</span><p>I send a clear plan and timeline.</p></li>
+            <li class="x-card"><span class="x-step-n">3</span><p>I build and share progress updates.</p></li>
+            <li class="x-card"><span class="x-step-n">4</span><p>Review, revisions and final delivery with documentation.</p></li>
+          </ol>
+        </section>
+
+        <!-- EDUCATION -->
+        <section class="x-sec" id="education">
+          <div class="x-sec-head">
+            <p class="x-kicker">Education &amp; Certifications</p>
+            <h2>Learning that backs the work.</h2>
+          </div>
+          <div class="x-edu">
+            <div class="x-card">
+              <p class="x-label" style="margin:0 0 12px;color:var(--x-accent-text);font:var(--weight-bold) var(--size-caption)/1 var(--x-font);text-transform:uppercase;letter-spacing:.1em">Degree</p>
+              <p class="x-big">B.Tech — Computer Science Engineering</p>
+              <p>Regional College, Jaipur (Rajasthan Technical University)</p>
+              <ul class="x-meta"><li>Graduated 2026</li><li>CGPA 7.50</li></ul>
+              <div class="x-langs">
+                <h3>Languages</h3>
+                <ul class="x-meta" style="margin-top:8px"><li>English</li><li>Hindi</li></ul>
+              </div>
+            </div>
+            <div class="x-card">
+              <h3>Certifications</h3>
+              <ul class="x-certs">
+                <li><svg aria-hidden="true"><use href="#i-check"/></svg>Data Science Internship — AU Ignite Foundation</li>
+                <li><svg aria-hidden="true"><use href="#i-check"/></svg>Software Development Certification</li>
+                <li><svg aria-hidden="true"><use href="#i-check"/></svg>Advanced Diploma in Information System Management</li>
+                <li><svg aria-hidden="true"><use href="#i-check"/></svg>Front-End Developer Certification</li>
+                <li><svg aria-hidden="true"><use href="#i-check"/></svg>Teleperformance Certification</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section class="x-sec" id="contact">
+          <div class="x-contact">
+            <div class="x-sec-head">
+              <p class="x-kicker">Contact</p>
+              <h2>Have a project? Let's talk.</h2>
+              <p class="x-sub">Reach me on whichever channel suits you.</p>
+            </div>
+            <div class="x-contacts">
+              <a class="x-ccard" href="mailto:praveens3233@gmail.com"><span class="x-icon"><svg aria-hidden="true"><use href="#i-mail"/></svg></span><div><small>Email</small><span>praveens3233@gmail.com</span></div></a>
+              <a class="x-ccard" href="tel:+919828018394"><span class="x-icon"><svg aria-hidden="true"><use href="#i-phone"/></svg></span><div><small>Call</small><span>+91 98280 18394</span></div></a>
+              <a class="x-ccard" href="https://wa.me/919828018394" target="_blank" rel="noopener"><span class="x-icon"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></span><div><small>WhatsApp</small><span>+91 98280 18394</span></div></a>
+              <a class="x-ccard" href="https://www.linkedin.com/in/praveen-saini-542918327" target="_blank" rel="noopener"><span class="x-icon"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></span><div><small>LinkedIn</small><span>linkedin.com/in/praveen-saini-542918327</span></div></a>
+              <a class="x-ccard" href="https://github.com/Praveen-Saini-alt" target="_blank" rel="noopener"><span class="x-icon"><svg aria-hidden="true"><use href="#i-github"/></svg></span><div><small>GitHub</small><span>github.com/Praveen-Saini-alt</span></div></a>
+            </div>
+            <p class="x-where"><svg class="x-ico" aria-hidden="true"><use href="#i-pin"/></svg><strong>Jaipur, Rajasthan</strong> — open to remote work worldwide.</p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="x-footer">
+        <p>© 2026 Praveen Saini · Data Analyst &amp; Freelance Builder</p>
+        <ul class="x-social" aria-label="Social links">
+          <li><a href="https://github.com/Praveen-Saini-alt" target="_blank" rel="noopener" aria-label="GitHub"><svg class="x-ico"><use href="#i-github"/></svg></a></li>
+          <li><a href="https://www.linkedin.com/in/praveen-saini-542918327" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="x-ico"><use href="#i-linkedin"/></svg></a></li>
+          <li><a href="mailto:praveens3233@gmail.com" aria-label="Email"><svg class="x-ico"><use href="#i-mail"/></svg></a></li>
+          <li><a href="https://wa.me/919828018394" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="x-ico"><use href="#i-whatsapp"/></svg></a></li>
+        </ul>
+      </footer>
+    </div>
+    <script src="hark.js"></script>
+    <script>
+      (function () {
+        var nav = document.getElementById("x-nav");
+        var btn = nav.querySelector(".x-burger");
+        var links = [].slice.call(nav.querySelectorAll(".x-menu a"));
+        function setOpen(open) {
+          nav.classList.toggle("is-open", open);
+          btn.setAttribute("aria-expanded", open ? "true" : "false");
+          btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        }
+        btn.addEventListener("click", function () { setOpen(!nav.classList.contains("is-open")); });
+        links.forEach(function (a) { a.addEventListener("click", function () { setOpen(false); }); });
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape") setOpen(false); });
+        var ids = links.map(function (a) { return a.getAttribute("href").slice(1); });
+        function onScroll() {
+          var y = window.scrollY + 120, current = ids[0];
+          ids.forEach(function (id) { var el = document.getElementById(id); if (el && el.offsetTop <= y) current = id; });
+          if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) current = ids[ids.length - 1];
+          links.forEach(function (a) { a.classList.toggle("is-active", a.getAttribute("href") === "#" + current); });
+        }
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+      })();
+    </script>
+  </body>
+</html>
